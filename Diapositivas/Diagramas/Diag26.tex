@@ -35,4 +35,7 @@
                           13/{0,0,0,0}, 14/{0,0,0,0}, 15/{0,0,0,0}, 16/{0,0,0,0}}
     \foreach \val [count=\col] in \fila
       \node<7-> at (\col,-\fil) {$\val$};
+  % Leyendas bajo la matriz (no cambian el tamaño de la figura)
+  \node<6>[overlay, anchor=north, font=\small] at (2.5,-17.1) {Matriz sin abiertos no vacíos repetidos};
+  \node<7->[overlay, anchor=north, font=\small] at (2.5,-17.1) {Matriz ordenada};
 \end{tikzpicture}

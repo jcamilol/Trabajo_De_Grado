@@ -68,8 +68,8 @@
          \vspace{0.4cm}
          \begin{minipage}{0.95\linewidth}
             \begin{itemize}
-               \item<3-> $A_{v_1}=\{v_2\}$
-               \item<4-> $A_{v_2}=\{v_1,v_3,v_4,v_5\}$
+               \item<2-> $A_{v_1}=\{v_2\}$
+               \item<3-> $A_{v_2}=\{v_1,v_3,v_4,v_5\}$
             \end{itemize}
          \end{minipage}
       \end{column}
@@ -88,17 +88,17 @@
          \end{prop}
          \vspace{\baselineskip}
          \begin{itemize}
-            \item<2-> A los $A_v$ los llamamos \alert{abiertos generadores}.
+            \item A los $A_v$ los llamamos \alert{abiertos generadores}.
          \end{itemize}
       \end{column}
       \begin{column}{0.48\textwidth}
          \centering
-         \uncover<3->{Abiertos generadores}\\[0.1cm]
-         \uncover<4->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+         \uncover<2->{Abiertos generadores}\\[0.1cm]
+         \uncover<2->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
             Intersecciones finitas}\\[0.1cm]
-         \uncover<5->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+         \uncover<3->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
             Uniones arbitrarias}\\[0.1cm]
-         \uncover<6->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+         \uncover<4->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
             Topología}
       \end{column}
    \end{columns}
@@ -145,13 +145,13 @@
    \vspace*{0.32cm}% centrado respecto al área bajo la cabecera
    \centering
    \uncover<1->{Abiertos generadores $A_v$}\\[0.1cm]
-   \uncover<2->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+   \uncover<1->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
       Vecindades mínimas $U_v=\bigcap_{w\in A_v}A_w$}\\[0.1cm]
+   \uncover<2->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+      Base mínima $\mathcal{B}_{\text{mín}}=\{U_v \mid v\in V\}$}\\[0.1cm]
    \uncover<3->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
-      Base mínima $\mathcal{B}_{\min}=\{U_v \mid v\in V\}$}\\[0.1cm]
-   \uncover<4->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
       Uniones arbitrarias}\\[0.1cm]
-   \uncover<5->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+   \uncover<4->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
       Topología de adyacencia}
 \end{frame}
 
@@ -196,6 +196,20 @@
    \begin{prop}
       La topología de adyacencia de un grafo es \alert{compacta} si y solo si el grafo es \alert{finito}.\vspace{0.3cm}
    \end{prop}
+\end{frame}
+
+\begin{frame}{Propiedades: compacidad}
+   % Ejemplo: el camino sobre Z tiene topología discreta y no es compacta
+   \vspace*{0.6cm}% centrado respecto al área bajo la cabecera
+   \centering
+   \hspace*{-0.1cm}%
+   \begin{tabular}{@{}c@{\hspace{0.5cm}}c@{}}
+      \input{Diagramas/Diag34.tex} &
+      \begin{minipage}{3.9cm}
+         \centering
+         $\bigl\{\{v_n\}\mid n\in\mathbb{Z}\bigr\}$ es un \alert{cubrimiento abierto} de $(\mathbb{Z},\tau_{\mathcal{A},G})$ sin subcubrimiento \alert{finito}
+      \end{minipage}
+   \end{tabular}
 \end{frame}
 
 \begin{frame}{Isomorfismo de grafos}
@@ -291,6 +305,12 @@
    \end{Def}}
 \end{frame}
 
+\begin{frame}{Propiedades: densidad}
+   \begin{Lema}
+      Dos subconjuntos \alert{densos minimales} cualesquiera de una topología de Alexandroff tienen el mismo cardinal.\vspace{0.3cm}
+   \end{Lema}
+\end{frame}
+
 \begin{frame}{Propiedades: densidad y número cromático}
    \begin{prop}
       Si $A$ es un subconjunto \alert{denso minimal} de $V$, entonces $\chi(G)\leq |A|$.\vspace{0.3cm}
@@ -318,15 +338,10 @@
    \end{minipage}}
 \end{frame}
 
-\begin{frame}{¡Observación!}
-   \begin{itemize}
-      \item La anterior proposición usa que dos subconjuntos densos minimales tienen el mismo cardinal.
-   \end{itemize}
-\end{frame}
 
-\begin{frame}{¡Observación!}
+\begin{frame}[t]{¡Observación!}
    \begin{itemize}
-      \item Intentando dar un recíproco parcial, [1] afirma que, \alert{en cualquier espacio de Alexandroff}, toda vecindad mínima $U_x$ contiene una vecindad mínima $U_y$, que no contiene a ninguna otra vecindad mínima.
+      \item Intentando dar un recíproco parcial del lema, [1]{\renewcommand\thefootnote{}\only<1>{\footnote{\hspace*{-1.5em}\scriptsize [1] S.~M. Jafarian Amiri, A.~Jafarzadeh y H.~Khatibzadeh, \emph{An Alexandroff topology on graphs}, Bulletin of the Iranian Mathematical Society.\vspace{0.25cm}}}\addtocounter{footnote}{-1}} afirma que, \alert{en cualquier espacio de Alexandroff}, toda vecindad mínima $U_x$ contiene una vecindad mínima $U_y$, que no contiene a ninguna otra vecindad mínima.
    \end{itemize}
    \vspace{0.1cm}
    \begin{overlayarea}{\textwidth}{4.6cm}
@@ -340,10 +355,10 @@
    \begin{columns}[c]
       \begin{column}{0.5\textwidth}
          \begin{itemize}
-            \item<7->[] \raisebox{0.45cm}[\height][\depth]{\alert{Pero\ldots}}
-            \item<7-> Para cada $n\in\mathbb{N}$, tomamos\\
+            \item<6->[] \raisebox{0.45cm}[\height][\depth]{\alert{Pero\ldots}}
+            \item<6-> Para cada $n\in\mathbb{N}$, tomamos\\
                $n_{\geq}=\{m\in\mathbb{N}\mid m\geq n\}$
-            \item<8-> La topología generada por $\{n_{\geq}\mid n\in\mathbb{N}\}$ da un \alert{contraejemplo}.
+            \item<7-> La topología generada por $\{n_{\geq}\mid n\in\mathbb{N}\}$ da un \alert{contraejemplo}.
          \end{itemize}
       \end{column}
       \begin{column}{0.47\textwidth}

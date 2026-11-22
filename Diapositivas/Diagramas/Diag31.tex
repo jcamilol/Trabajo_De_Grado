@@ -1,0 +1,25 @@
+\begin{tikzpicture}[
+  scale=0.62,
+  vnode/.style={circle, fill=FancyBlue!40, draw=black, thick, text=black,
+                minimum size=6mm, inner sep=0pt, font=\footnotesize},
+  fuera/.style={}, camino/.style={thick}, ruta/.style={}, marcado/.style={}
+]
+  % Bosque P_4 + P_3 (dos componentes conexas)
+  % Diapositiva 1: camino v1 - v2 - v3 - v4 resaltado, la otra componente transparente
+  % Diapositiva 2: v1 y v7 (uno en cada componente) resaltados, el resto transparente
+  \only<1>{\tikzset{fuera/.style={opacity=0.45}, camino/.style={line width=2.4pt}}}
+  \only<2>{\tikzset{fuera/.style={opacity=0.45}, camino/.style={thick, opacity=0.45},
+                    ruta/.style={opacity=0.45}, marcado/.style={line width=2pt}}}
+  % Vértices (las aristas van entre los nodos: llegan solo hasta el borde)
+  \node[vnode, marcado] (v1) at (5.2,-2.95) {$v_1$};
+  \node[vnode, ruta] (v2) at (2.95,-0.7) {$v_2$};
+  \node[vnode, ruta] (v3) at (1.0,-2.85) {$v_3$};
+  \node[vnode, ruta] (v4) at (3.35,-5.1) {$v_4$};
+  \node[vnode, fuera] (v5) at (3.25,-3.05) {$v_5$};
+  \node[vnode, fuera] (v6) at (5.25,-4.7) {$v_6$};
+  \node[vnode, fuera] (v7) at (7.6,-3.3) {$v_7$};
+  \only<2>{\node[vnode, marcado] at (7.6,-3.3) {$v_7$};}
+  % Aristas
+  \draw[camino] (v1) -- (v2) -- (v3) -- (v4);
+  \draw[thick, fuera] (v5) -- (v6) -- (v7);
+\end{tikzpicture}

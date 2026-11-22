@@ -2,7 +2,7 @@
   % M_tau = matriz de la topología (esqueleto): columnas v_k, filas O_r (abiertos)
   \node at (-1.7,-8.5) {\normalsize $M_{\tau}=$};
   % Resaltado de la fila que se está calculando: {fila/diapositiva}
-  \foreach \fil/\dia in {1/8, 2/9, 3/10, 4/11}
+  \foreach \fil/\dia in {1/6, 2/7, 3/8}
     \fill<\dia>[FancyBlue, opacity=0.25, rounded corners=2pt] (0.6,-\fil-0.45) rectangle (4.4,-\fil+0.45);
   % Etiquetas de columnas
   \foreach \k in {1,...,4}
@@ -19,7 +19,7 @@
                           5/{1,0,1,1}, 6/{1,0,1,0}, 7/{1,0,1,1}, 8/{1,0,0,0},
                           9/{1,1,1,1}, 10/{0,1,1,0}, 11/{1,1,1,1}, 12/{0,1,0,0},
                           13/{1,0,1,1}, 14/{0,0,1,0}, 15/{1,0,1,1}, 16/{0,0,0,0}} {
-    \pgfmathtruncatemacro{\dia}{\fil<5 ? \fil+7 : 12}
+    \pgfmathtruncatemacro{\dia}{\fil<4 ? \fil+5 : 9}
     \foreach \val [count=\col] in \fila
       \node<\dia-> at (\col,-\fil) {$\val$};
   }

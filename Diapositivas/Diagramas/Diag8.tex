@@ -6,6 +6,8 @@
 
   \node[texto, align=left, anchor=west]  (tl) at (-5.4, 2.25)  {Grados de\\los vértices};
   \node[texto, align=right, anchor=east] (tr) at ( 5.4, 2.25)  {Subconjuntos\\independientes\\de vértices};
+  % Ejemplo: {v2, v4, v6} independiente en G_3 + F', debajo del enunciado y centrado respecto a él (overlay: no mueve el diagrama)
+  \node[overlay, anchor=north] at ([yshift=-0.1cm]tr.south) {\input{Diagramas/Diag33.tex}};
   \node[texto, align=left, anchor=west]  (bl) at (-5.4,-2.25)  {Condiciones\\sobre las aristas};
   \node[texto, align=right, anchor=east] (br) at ( 5.4,-2.25)  {(Dis)conexidad\\del grafo};
 

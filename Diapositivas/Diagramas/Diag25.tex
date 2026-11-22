@@ -1,7 +1,7 @@
 \begin{tikzpicture}[baseline=(current bounding box.center), x=0.75cm, y=0.4cm, font=\footnotesize]
   % U = matriz de vecindades mínimas (recordatorio, mismo tamaño que P y M_tau)
   % Filas U_{v_j} que entran en la unión de la fila resaltada de P: {fila/diapositiva}
-  \foreach \fil/\dia in {1/8, 2/8, 3/8, 4/8, 1/9, 2/9, 3/9, 1/10, 2/10, 4/10, 1/11, 2/11}
+  \foreach \fil/\dia in {1/6, 2/6, 3/6, 4/6, 1/7, 2/7, 3/7, 1/8, 2/8, 4/8}
     \fill<\dia>[FancyBlue, opacity=0.25, rounded corners=2pt] (0.6,-\fil-0.4) rectangle (4.4,-\fil+0.4);
   \node at (-1.6,-2.5) {\normalsize $U=$};
   % Etiquetas de columnas y filas

@@ -6,13 +6,12 @@
   % Grafo del Ejemplo 1.1.20: no es localmente finito, deg(v_1) no es finito
   \node[vnode] (n1) at (0,2.5) {$v_1$};
   \node[vnode] (n2) at (0,0)   {$v_2$};
-  \node[vnode] (n3) at (2,0)   {$v_3$};
-  \node[vnode] (n4) at (4,0)   {$v_4$};
-  \node[vnode] (n5) at (6,0)   {$v_5$};
+  \node[vnode] (n3) at (2.5,0) {$v_3$};
+  \node[vnode] (n4) at (5.0,0) {$v_4$};
 
-  \foreach \to in {n2, n3, n4, n5}
+  \foreach \to in {n2, n3, n4}
     \draw[thick] (n1) -- (\to);
-  \draw[thick] (n1) -- (8.6,0);
+  \draw[thick] (n1) -- (8.2,0);
 
-  \node at (9.6,0) {$\cdots$};
+  \node at (9.2,0) {$\cdots$};
 \end{tikzpicture}

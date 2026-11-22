@@ -34,11 +34,11 @@
       \begin{column}{0.48\textwidth}
          \centering
          \uncover<3->{Abiertos generadores}\\[0.1cm]
-         \uncover<4->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+         \uncover<3->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
             Intersecciones finitas}\\[0.1cm]
-         \uncover<5->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+         \uncover<3->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
             Uniones arbitrarias}\\[0.1cm]
-         \uncover<6->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+         \uncover<3->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
             Topología}
       \end{column}
    \end{columns}
@@ -58,18 +58,20 @@
 % Ejemplo de vecindades mínimas en la topología de incidencia
 \begin{frame}[c]
    \vspace*{1.07cm}% centrado respecto al área bajo la cabecera
-   \hspace*{0.54cm}% equilibra las brechas laterales
+   \hspace*{0.9cm}% equilibra las brechas laterales
    \begin{minipage}{\textwidth}
    \begin{columns}[c]
       \begin{column}{0.3\textwidth}
          \centering
-         \input{Diagramas/Diag1.tex}
+         \input{Diagramas/Diag28.tex}
       \end{column}
       \begin{column}{0.68\textwidth}
          \begin{itemize}
             \item[] Por ejemplo:
-            \item $U_{v_1} = v_1v_2 = \{v_1,v_2\}$
-            \item<2-> $U_{v_2} = v_1v_2\cap v_2v_3\cap v_2v_4\cap v_2v_5$
+            \item $U_{v_1} = e_1 = \{v_1,v_2\}$
+            \item<2-> $U_{v_2} = e_1\cap e_2\cap e_3\cap e_4$
+            \item<2->[] $\phantom{U_{v_2}} = \{v_1,v_2\}\cap\{v_2,v_5\}$
+            \item<2->[] $\phantom{U_{v_2} = {}}\cap\{v_2,v_4\}\cap\{v_2,v_3\}$
             \item<2->[] $\phantom{U_{v_2}} = \{v_2\}$
          \end{itemize}
       \end{column}
@@ -82,13 +84,13 @@
    \vspace*{0.32cm}% centrado respecto al área bajo la cabecera
    \centering
    \uncover<1->{Abiertos generadores $e\in E$}\\[0.1cm]
-   \uncover<2->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+   \uncover<1->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
       Vecindades mínimas $U_v=\bigcap_{v\in e}e$}\\[0.1cm]
-   \uncover<3->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
-      Base mínima $\mathcal{B}_{\min}=\{U_v \mid v\in V\}$}\\[0.1cm]
-   \uncover<4->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+   \uncover<2->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+      Base mínima $\mathcal{B}_{\text{mín}}=\{U_v \mid v\in V\}$}\\[0.1cm]
+   \uncover<2->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
       Uniones arbitrarias}\\[0.1cm]
-   \uncover<5->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
+   \uncover<2->{\includegraphics[height=0.55cm,angle=45]{Images/Flecha_azul.pdf}\\[0.1cm]
       Topología de incidencia}
 \end{frame}
 \begin{frame}{Propiedades: topologías discretas}
@@ -131,6 +133,20 @@
    \begin{prop}
       La topología de incidencia de un grafo es \alert{compacta} si y solo si el grafo es \alert{finito}.\vspace{0.3cm}
    \end{prop}
+\end{frame}
+
+\begin{frame}{Propiedades: compacidad}
+   % Ejemplo: el camino sobre Z tiene topología discreta y no es compacta
+   \vspace*{0.6cm}% centrado respecto al área bajo la cabecera
+   \centering
+   \hspace*{-0.1cm}%
+   \begin{tabular}{@{}c@{\hspace{0.5cm}}c@{}}
+      \input{Diagramas/Diag34.tex} &
+      \begin{minipage}{3.9cm}
+         \centering
+         $\bigl\{\{v_n\}\mid n\in\mathbb{Z}\bigr\}$ es un \alert{cubrimiento abierto} de $(\mathbb{Z},\tau_{\mathcal{I},G})$ sin subcubrimiento \alert{finito}
+      \end{minipage}
+   \end{tabular}
 \end{frame}
 \begin{frame}{Propiedades: isomorfismo de grafos}
    \begin{prop}

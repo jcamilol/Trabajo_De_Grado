@@ -2,7 +2,7 @@
   % P = matriz de preuniones (4 vértices): la fila r indica qué U_{v_j} entran en la unión
   \node at (-1.05,-8.5) {\normalsize $P=$};
   % Resaltado de la fila que se está usando para calcular O_r: {fila/diapositiva}
-  \foreach \fil/\dia in {1/8, 2/9, 3/10, 4/11}
+  \foreach \fil/\dia in {1/6, 2/7, 3/8}
     \fill<\dia>[FancyBlue, opacity=0.25, rounded corners=2pt] (0.6,-\fil-0.45) rectangle (4.4,-\fil+0.45);
   % Etiquetas de columnas
   \foreach \k in {1,...,4}
@@ -16,7 +16,7 @@
     \node[anchor=east, text=FancyBlue, font=\scriptsize] at (0.1,-\fil) {$\fil$};
     \foreach \col in {1,...,4} {
       \pgfmathtruncatemacro{\val}{1-mod(floor((\fil-1)/(2^(4-\col))),2)}
-      \pgfmathtruncatemacro{\dia}{\col+1}
+      \pgfmathtruncatemacro{\dia}{min(\col+1,4)}
       \node<\dia-> at (\col,-\fil) {$\val$};
     }
   }

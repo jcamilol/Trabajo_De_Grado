@@ -1,0 +1,15 @@
+\begin{tikzpicture}[
+  baseline=(current bounding box.center),
+  vnode/.style={circle, fill=FancyBlue!40, draw=black, thick, text=black,
+                minimum size=6.4mm, inner sep=0pt, font=\footnotesize}
+]
+  % Camino infinito sobre Z: ... v_{-2} v_{-1} v_0 v_1 v_2 ...
+  \foreach \n/\lab in {-2/{-2}, -1/{-1}, 0/0, 1/1, 2/2}
+    \node[vnode] (u\n) at (\n*0.85,0) {$v_{\lab}$};
+  \node at (-2.75,0) {$\cdots$};
+  \node at (2.75,0)  {$\cdots$};
+  % Aristas (las de los extremos quedan abiertas)
+  \draw[thick] (-2.45,0) -- (u-2);
+  \draw[thick] (u-2) -- (u-1) -- (u0) -- (u1) -- (u2);
+  \draw[thick] (u2) -- (2.45,0);
+\end{tikzpicture}
