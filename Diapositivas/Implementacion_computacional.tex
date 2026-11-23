@@ -71,16 +71,24 @@
 \end{frame}
 
 \begin{frame}[t]{Cálculo de abiertos generadores}
-   % Arriba: el grafo y su matriz A. Abajo: A leída por filas (abiertos generadores)
-   \vspace*{0.5cm}% centrado respecto al área bajo la cabecera
+   % Arriba: el grafo y su matriz A.
+   % Abajo, bajo el grafo: A leída por columnas (abiertos generadores); bajo A, las viñetas
+   \vspace*{0.75cm}% centrado respecto al área bajo la cabecera
    \centering
    \hspace*{0.2cm}% equilibra las brechas laterales
    \begin{tabular}{@{}c@{\hspace{0.84cm}}c@{}}
       \input{Diagramas/Diag15.tex} &
-      \scalebox{0.9}{\input{Diagramas/Diag19.tex}}
-   \end{tabular}\par
-   \vspace{0.3cm}
-   \uncover<2->{\scalebox{0.9}{\input{Diagramas/Diag29.tex}}}
+      \scalebox{0.9}{\input{Diagramas/Diag19.tex}} \\ \noalign{\vspace{0.45cm}}
+      \uncover<2->{\scalebox{0.9}{\input{Diagramas/Diag29.tex}}} &
+      \begin{minipage}{4.2cm}
+         \begin{itemize}
+            \item<3-> $A_{v_1}=\{v_2,v_3\}$
+            \item<4-> $A_{v_2}=\{v_1,v_3,v_4\}$
+            \item<5-> $A_{v_3}=\{v_1,v_2\}$
+            \item<5-> $A_{v_4}=\{v_2\}$
+         \end{itemize}
+      \end{minipage}
+   \end{tabular}
 \end{frame}
 
 \begin{frame}[t]{Cálculo de vecindades mínimas}
@@ -109,10 +117,10 @@
    \vfill
 \end{frame}
 
-\begin{frame}[t]{Cálculo de la topología de adyacencia}
-   \begin{center}
-      Uniones arbitrarias de vecindades mínimas
-   \end{center}
+\begin{frame}{Cálculo de la topología de adyacencia}
+   \vspace*{1.1cm}% centrado respecto al área bajo la cabecera
+   \centering
+   Uniones arbitrarias de vecindades mínimas
 \end{frame}
 
 \begin{frame}{Cálculo de la topología de adyacencia}
@@ -162,4 +170,35 @@
          \item $\{v_1,v_2,v_3,v_4\}$
       \end{itemize}
    \end{minipage}
+\end{frame}
+
+\begin{frame}{}
+   % Subtítulo: inicio de la explicación de cómo se calcula la topología de incidencia
+   \vspace*{0.71cm}% centrado respecto al área bajo la cabecera
+    \vfill
+    \center{\huge{
+          \leavevmode\hspace*{0.2cm}{\usebeamercolor[fg]{itemize item}\usebeamertemplate{itemize item}}\,\alert{Topología de incidencia}
+       }}
+    \vfill
+\end{frame}
+
+\begin{frame}[t]{Cálculo de abiertos generadores}
+   % Topología de incidencia. Arriba: el grafo y su matriz A.
+   % Abajo, bajo el grafo: solo la parte de A sobre la diagonal (cada arista una vez)
+   \vspace*{0.75cm}% centrado respecto al área bajo la cabecera
+   \centering
+   \hspace*{0.2cm}% equilibra las brechas laterales
+   \begin{tabular}{@{}c@{\hspace{0.84cm}}c@{}}
+      \input{Diagramas/Diag15.tex} &
+      \scalebox{0.9}{\input{Diagramas/Diag19.tex}} \\ \noalign{\vspace{0.45cm}}
+      \uncover<2->{\scalebox{0.9}{\input{Diagramas/Diag36.tex}}} &
+      \begin{minipage}{4.2cm}
+         \begin{itemize}
+            \item<3-> $e_1=\{v_1,v_2\}$
+            \item<4-> $e_2=\{v_1,v_3\}$
+            \item<5-> $e_3=\{v_2,v_3\}$
+            \item<5-> $e_4=\{v_2,v_4\}$
+         \end{itemize}
+      \end{minipage}
+   \end{tabular}
 \end{frame}
