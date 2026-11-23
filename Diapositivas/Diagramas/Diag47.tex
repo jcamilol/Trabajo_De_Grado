@@ -1,0 +1,28 @@
+\begin{tikzpicture}[baseline=(current bounding box.center),
+  vnode/.style={circle, fill=FancyBlue!40, draw=black, thick, minimum size=3.2mm, inner sep=0pt}]
+  % K_{3,3} encajado en el toro, representado como rectángulo con lados identificados
+  % Rectángulo: lados horizontales y verticales identificados según las flechas
+  \draw[thick] (0,0) rectangle (3.5,2.1);
+  \draw[thick, ->, >=stealth] (0,2.1) -- (1.82,2.1);
+  \draw[thick, ->, >=stealth] (0,0) -- (1.82,0);
+  \draw[thick, ->, >=stealth] (0,0) -- (0,1.09);
+  \draw[thick, ->, >=stealth] (3.5,0) -- (3.5,1.09);
+  % Vértices (el hexágono)
+  \node[vnode] (h1) at (1.715,1.750) {};
+  \node[vnode] (h2) at (2.436,1.400) {};
+  \node[vnode] (h3) at (2.436,0.700) {};
+  \node[vnode] (h4) at (1.715,0.336) {};
+  \node[vnode] (h5) at (1.036,0.700) {};
+  \node[vnode] (h6) at (1.036,1.400) {};
+  % Aristas del hexágono
+  \draw[thick] (h1) -- (h2);
+  \draw[thick] (h2) -- (h3);
+  \draw[thick] (h3) -- (h4);
+  \draw[thick] (h4) -- (h5);
+  \draw[thick] (h5) -- (h6);
+  \draw[thick] (h6) -- (h1);
+  % Aristas que atraviesan los lados identificados
+  \draw[thick] (h6) -- (0,2.1); \draw[thick] (3.5,0) -- (h3);
+  \draw[thick] (h1) -- (1.750,2.1); \draw[thick] (1.750,0) -- (h4);
+  \draw[thick] (h2) -- (3.5,1.155); \draw[thick] (0,1.134) -- (h5);
+\end{tikzpicture}

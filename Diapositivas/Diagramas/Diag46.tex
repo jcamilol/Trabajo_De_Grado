@@ -1,0 +1,11 @@
+\begin{tikzpicture}[baseline=(current bounding box.center), scale=0.85,
+  vnode/.style={circle, fill=FancyBlue!40, draw=black, thick, minimum size=3.2mm, inner sep=0pt}]
+  % Grafo bipartito completo K_{3,3}
+  \foreach \k in {1,2,3} {
+    \node[vnode] (a\k) at ({1.6*(\k-1)},2) {};
+    \node[vnode] (b\k) at ({1.6*(\k-1)},0) {};
+  }
+  \foreach \i in {1,2,3}
+    \foreach \j in {1,2,3}
+      \draw[thick] (a\i) -- (b\j);
+\end{tikzpicture}

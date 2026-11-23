@@ -1,8 +1,9 @@
 \begin{tikzpicture}[baseline=(current bounding box.center)]
   % Sucesión de De Bruijn B(2,4) dispuesta en círculo (se lee en sentido horario desde arriba)
   % Resaltado de la ventana de 4 dígitos que coincide con la fila resaltada: {inicio/diapositiva}
+  % (overlay: no cambia el tamaño de la figura, así nada se mueve entre diapositivas)
   \foreach \ini/\dia in {4/2, 5/3, 6/4, 9/5}
-    \draw<\dia>[FancyBlue, opacity=0.25, line width=0.55cm, line cap=round]
+    \draw<\dia>[FancyBlue, opacity=0.25, line width=0.55cm, line cap=round, overlay]
       ({90-22.5*\ini}:2.0) arc[start angle={90-22.5*\ini}, end angle={90-22.5*(\ini+3)}, radius=2.0];
   \foreach \val [count=\k from 0] in {0,0,0,0,1,1,1,1,0,1,1,0,0,1,0,1}
     \node at ({90-22.5*\k}:2.0) {$\val$};

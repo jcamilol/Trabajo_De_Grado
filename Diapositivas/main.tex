@@ -94,16 +94,21 @@
 
 \begin{frame}
   \frametitle{Referencias}
-  \nocite{*}
+  \nocite{jafarian2013,kilicman2018}
   \bibliographystyle{apalike}
   \bibliography{refs}
 \end{frame}
 
-\begin{frame}
-   \vspace*{0.71cm}% centrado respecto al área bajo la cabecera
-   \vfill
+{% Fondo propio del agradecimiento: la imagen a todo color, más pequeña y más abajo
+\usebackgroundtemplate{
+   \tikz[overlay,remember picture] \node[at=(current page.center), yshift=-0.12\paperheight] {
+   \includegraphics[height=0.4\paperheight]{Images/Img1.jpg}};
+}
+\begin{frame}[t]
+   % Sin título: agradecimiento final, por encima de la imagen de fondo
+   \vspace*{1.4cm}
    \center{\Huge{\alert{¡MUCHAS GRACIAS!}}}
-   \vfill
 \end{frame}
+}
 
 \end{document}

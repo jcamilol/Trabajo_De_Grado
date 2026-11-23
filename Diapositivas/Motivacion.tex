@@ -124,8 +124,22 @@
    \end{tabular}
 \end{frame}
 
-\begin{frame}{Teoría topológica de grafos: la conexión más conocida}
-   
+\begin{frame}{Teoría topológica de grafos}
+   % K_{3,3}, su encaje en el rectángulo del toro y el toro en 3D, sobre la diagonal principal
+   \vspace*{0.2cm}% centrado respecto al área bajo la cabecera
+   \centering
+   \hspace*{-0.37cm}% equilibra las brechas laterales
+   \begin{tikzpicture}
+      \node (k33) at (-4.32,2.1) {\input{Diagramas/Diag46.tex}};
+      \node (plano) at (-0.38,0.24) {\input{Diagramas/Diag47.tex}};
+      \node (toro) at (3.5,-2.0) {\input{Diagramas/Diag48.tex}};
+      % Flechas orgánicas: de la parte inferior del grafo a su encaje plano,
+      % y del lado derecho del encaje plano al toro en 3D
+      \node[anchor=north west, inner sep=0pt] at ([shift={(-0.12,0.42)}]k33.south)
+         {\rotatebox{112}{\reflectbox{\includegraphics[width=2.0cm]{Images/flecha_organica_azul.pdf}}}};
+      \node[anchor=north west, inner sep=0pt] at ([shift={(0.15,0.5)}]plano.east)
+         {\includegraphics[width=2.0cm]{Images/flecha_organica_azul.pdf}};
+   \end{tikzpicture}
 \end{frame}
 \begin{frame}{Nuestro enfoque: topologías de Alexandroff sobre $V$}
    \vspace{-0.3cm}
