@@ -143,7 +143,38 @@
    \end{Def}}
 \end{frame}
 {\usebackgroundtemplate{}
-\begin{frame}{Motivación: topología digital}
+\begin{frame}{Origen histórico}
+   % Retrato de Alexandroff y primeras páginas de sus artículos de 1935 y 1937
+   % (posiciones absolutas, iguales a las del diseño en Canva)
+   \begin{tikzpicture}[remember picture, overlay,
+      esq/.style={anchor=south west, inner sep=0pt},
+      papel/.style={anchor=north, draw, line width=0.75pt, inner sep=0.9pt}]
+      % Paso 1: retrato y nota de 1935
+      \node[esq] at ([shift={(52.98pt,127.38pt)}]current page.south west)
+         {\includegraphics[width=86.25pt,height=84pt]{Images/Alexandroff_retrato.jpg}};
+      \node[align=center] at ([shift={(99.6pt,115.1pt)}]current page.south west)
+         {\scriptsize Pável \alert{Alexandroff} (1896--1982)};
+      \node[papel] at ([shift={(250.6pt,214.65pt)}]current page.south west)
+         {\includegraphics[width=158pt]{Images/Alexandroff_1935.jpg}};
+      \node at ([shift={(253.2pt,126.4pt)}]current page.south west)
+         {\scriptsize \alert{1935}: ``Sobre los espacios discretos''};
+      % Paso 2: artículo de 1937
+      \node<2->[papel] at ([shift={(250.6pt,115pt)}]current page.south west)
+         {\includegraphics[width=158pt]{Images/Alexandroff_1937.jpg}};
+      \node<2-> at ([shift={(251pt,23.5pt)}]current page.south west)
+         {\scriptsize \alert{1937}: ``Espacios discretos''};
+      % Paso 3: mención a Birkhoff y Tucker
+      \node<3->[align=center, text width=125pt, font=\scriptsize] at ([shift={(88.9pt,71.3pt)}]current page.south west)
+         {Mención a Garrett \alert{Birkhoff} (1911--1996) y Albert \alert{Tucker} (1905--1995)};
+      \node<3->[align=center, text width=125pt, font=\scriptsize] at ([shift={(89.5pt,39.9pt)}]current page.south west)
+         {``Conceptos equivalentes, desde diferentes puntos de vista''};
+      \node<3-> at ([shift={(156.9pt,57pt)}]current page.south west)
+         {\rotatebox{-40}{\reflectbox{\includegraphics[height=20pt]{Images/flecha_organica_azul.pdf}}}};
+   \end{tikzpicture}
+\end{frame}}
+
+{\usebackgroundtemplate{}
+\begin{frame}{Impulso: topología digital (década de 1980)}
    \centering
    \reflectbox{\includegraphics[width=0.9\textwidth,height=\textheight,keepaspectratio]{Images/Tomografia.pdf}}
 \end{frame}}
@@ -163,6 +194,32 @@
          \begin{itemize}
             \item<3-> Si $V$ es una vecindad de $x$, entonces $U_x \subseteq V$.
          \end{itemize}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}{Propiedad clave}
+   \vspace{0.14cm}% caja a la misma altura que en la diapositiva anterior
+   \begin{prop}
+      Un espacio es de Alexandroff si y solo si todo punto tiene una \alert{vecindad mínima}.\vspace{0.3cm}
+   \end{prop}
+   \begin{columns}[T,totalwidth=0.95\textwidth]
+      \begin{column}{0.48\textwidth}
+         \vspace{0pt}
+         \centering
+         \tikzset{every picture/.append style={scale=0.65}}
+         \raisebox{-0.6cm}[\height][\depth]{\input{Diagramas/Diag2.tex}}
+      \end{column}
+      \begin{column}{0.47\textwidth}
+         % viñetas centradas en el espacio entre la caja y el borde inferior
+         \vspace{0pt}
+         \vspace{0.6cm}% viñetas centradas en el espacio bajo la caja
+         \begin{minipage}{\linewidth}
+         \begin{itemize}
+            \item $\mathcal{B}_{\text{mín}}=\{U_x\mid x\in X\}$ es una \alert{base mínima} para la topología.
+            \item<2-> Si $\mathcal{B}$ es una base para la topología, entonces $\mathcal{B}_{\text{mín}}\subseteq\mathcal{B}$.
+         \end{itemize}
+         \end{minipage}
       \end{column}
    \end{columns}
 \end{frame}

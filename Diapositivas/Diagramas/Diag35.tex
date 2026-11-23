@@ -1,0 +1,19 @@
+\begin{tikzpicture}[
+  scale=0.38,
+  vnode/.style={circle, fill=FancyBlue!40, draw=black, thick, text=black,
+                minimum size=6mm, inner sep=0pt, font=\footnotesize},
+  hoja/.style={vnode, fill=Rosa}
+]
+  \definecolor{Rosa}{HTML}{E9C1CD}% rosa del contraejemplo de la topología de adyacencia
+  % K_4 en azul (v1, v2, v3, v4) y sus hojas en rosa: v5 en v1; v6, v7 en v2; v8 en v4
+  \node[vnode] (v1) at (2.7,4.6) {$v_1$};
+  \node[vnode] (v2) at (6.6,5.0) {$v_2$};
+  \node[vnode] (v3) at (3.4,1.2) {$v_3$};
+  \node[vnode] (v4) at (7.1,2.1) {$v_4$};
+  \node[hoja] (v5) at (0.9,6.4) {$v_5$};
+  \node[hoja] (v6) at (5.3,7.2) {$v_6$};
+  \node[hoja] (v7) at (7.7,7.3) {$v_7$};
+  \node[hoja] (v8) at (8.2,0.4) {$v_8$};
+  \draw[thick] (v1) -- (v2) (v1) -- (v3) (v1) -- (v4) (v2) -- (v3) (v2) -- (v4) (v3) -- (v4);
+  \draw[thick] (v1) -- (v5) (v2) -- (v6) (v2) -- (v7) (v4) -- (v8);
+\end{tikzpicture}
