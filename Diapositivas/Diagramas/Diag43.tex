@@ -1,0 +1,15 @@
+\begin{tikzpicture}[baseline=(current bounding box.center),
+  punto/.style={circle, fill=FancyBlue!40, draw=black, thick, minimum size=3.2mm, inner sep=0pt}]
+  % Retículo: diagrama de Hasse de los subconjuntos de {1,2,3}
+  \node[punto] (b) at (0,0) {};
+  \node[punto] (a1) at (-1.2,1.2) {};
+  \node[punto] (a2) at (0,1.2) {};
+  \node[punto] (a3) at (1.2,1.2) {};
+  \node[punto] (c1) at (-1.2,2.4) {};
+  \node[punto] (c2) at (0,2.4) {};
+  \node[punto] (c3) at (1.2,2.4) {};
+  \node[punto] (t) at (0,3.6) {};
+  \draw[thick] (b) -- (a1) (b) -- (a2) (b) -- (a3)
+               (a1) -- (c1) (a1) -- (c2) (a2) -- (c1) (a2) -- (c3) (a3) -- (c2) (a3) -- (c3)
+               (c1) -- (t) (c2) -- (t) (c3) -- (t);
+\end{tikzpicture}

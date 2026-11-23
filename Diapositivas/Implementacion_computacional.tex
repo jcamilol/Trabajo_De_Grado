@@ -202,3 +202,40 @@
       \end{minipage}
    \end{tabular}
 \end{frame}
+
+\begin{frame}[t]{Cálculo de vecindades mínimas}
+   % Topología de incidencia: vecindad mínima como intersección de las aristas que contienen a v_i
+   \[
+      U_{v_i}=\bigcap_{v_i\in e} e
+      =\begin{cases}
+         \{v_i\} & \text{si $v_i$ está en dos o más aristas}\\[2pt]
+         e & \text{si $e$ es la única arista que contiene a $v_i$}
+      \end{cases}
+   \]
+   \vfill
+   \centering
+   \uncover<2->{%
+   \begin{tabular}{@{}c@{\hspace{0.7cm}}c@{}}
+      \scalebox{0.85}{\input{Diagramas/Diag37.tex}} &
+      \scalebox{0.85}{\input{Diagramas/Diag38.tex}}
+   \end{tabular}}
+   \vfill
+\end{frame}
+
+\begin{frame}[t]{Cálculo de vecindades mínimas}
+   % Topología de incidencia: U en la posición de A y las vecindades mínimas como conjuntos
+   \[
+      U_{v_i}=\bigcap_{v_i\in e} e
+      =\begin{cases}
+         \{v_i\} & \text{si $v_i$ está en dos o más aristas}\\[2pt]
+         e & \text{si $e$ es la única arista que contiene a $v_i$}
+      \end{cases}
+   \]
+   \vfill
+   \centering
+   \begin{tabular}{@{}c@{\hspace{0.7cm}}c@{}}
+      \scalebox{0.85}{\input{Diagramas/Diag39.tex}} &
+      \phantom{\scalebox{0.85}{\input{Diagramas/Diag38.tex}}}
+   \end{tabular}
+   \vfill
+\end{frame}
