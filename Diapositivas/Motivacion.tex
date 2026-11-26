@@ -66,16 +66,28 @@
             \centering
             \uncover<4->{\input{Diagramas/Diag1.tex}}
          }%
-         \only<5->{%
+         \only<5>{%
+            % Grafo con arista orientada, aristas paralelas y bucle: no es simple
+            \hspace*{0.44cm}% equilibra las brechas laterales
+            \begin{minipage}[t][6.3cm][c]{\linewidth}
+               \centering
+               \input{Diagramas/Diag49.tex}
+               \vspace{0.25cm}
+               % mismo alto que las tres viñetas del paso siguiente: el grafo no se mueve
+               \sbox0{\begin{minipage}{\linewidth}\begin{itemize}\item a\item b\item c\end{itemize}\end{minipage}}%
+               \parbox[t][\dimexpr\ht0+\dp0\relax][t]{\linewidth}{\centering\vspace{0.1cm}No se permiten}
+            \end{minipage}
+         }%
+         \only<6->{%
             \hspace*{0.44cm}% equilibra las brechas laterales
             \begin{minipage}[t][6.3cm][c]{\linewidth}
                \centering
                \input{Diagramas/Diag30.tex}
                \vspace{0.25cm}
                \begin{itemize}
-                  \item<5-> $v_1$ y $v_2$ son \alert{adyacentes}
-                  \item<6-> $v_1$ y $v_5$ \alert{NO} son \alert{adyacentes}
-                  \item<7-> $v_1$ y $v_5$ están \alert{conectados}
+                  \item<6-> $v_1$ y $v_2$ son \alert{adyacentes}
+                  \item<7-> $v_1$ y $v_5$ \alert{NO} son \alert{adyacentes}
+                  \item<8-> $v_1$ y $v_5$ están \alert{conectados}
                \end{itemize}
             \end{minipage}
          }

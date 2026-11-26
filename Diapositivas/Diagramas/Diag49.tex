@@ -1,0 +1,20 @@
+\begin{tikzpicture}[
+  vnode/.style={circle, fill=FancyBlue!40, draw=black, thick, text=black,
+                minimum size=6mm, inner sep=0pt, font=\footnotesize}
+]
+  % Grafo como el del ejemplo, pero con una arista orientada (v2 -> v5),
+  % un par de aristas paralelas (entre v2 y v4) y un bucle (en v3)
+  % Bucle en v3: una circunferencia que entra en el vértice (se dibuja antes, queda debajo)
+  \draw[thick, overlay] ([shift={(-15:0.5)}]-45:1.25) circle (0.25);% overlay: misma caja que Diag30
+  \node[vnode] (v1) at (90:1.25) {$v_1$};
+  \node[vnode] (v2) at (0,0) {$v_2$};
+  \node[vnode] (v3) at (-45:1.25) {$v_3$};
+  \node[vnode] (v4) at (-90:1.25) {$v_4$};
+  \node[vnode] (v5) at (225:1.25) {$v_5$};
+  % Aristas
+  \draw[thick] (v2) -- (v1);
+  \draw[thick] (v2) -- (v3);
+  \draw[thick] (v2) to[bend left=25] (v4);
+  \draw[thick] (v2) to[bend right=25] (v4);
+  \draw[thick, ->, >=stealth] (v2) -- (v5);
+\end{tikzpicture}
