@@ -12,10 +12,8 @@ El hecho de que $\left\lbrace u,v \right\rbrace\in E$ implique $\left\lbrace \va
      num/.style={inner sep=1pt},
      flecha/.style={-{Stealth[length=1.8mm]}, thick},
      tramo/.style={thick},
-     % Estilo de las flechas según su imagen (color y trazo distintos para impresión en blanco y negro)
-     img1/.style={draw=blue!70!black, fill=blue!70!black, solid},
-     img2/.style={draw=red!75!black, fill=red!75!black, dash dot},
-     img3/.style={draw=green!50!black, fill=green!50!black, dash pattern=on 6pt off 2pt}
+     % Todas las flechas de asignación van en el mismo azul continuo
+     asig/.style={draw=blue!70!black, fill=blue!70!black, solid}
    ]
      % Encabezado: V(G) sobre los vértices de G y V(G') sobre los de G'
      \node (t) at (0,0) {$V(G)$};
@@ -30,14 +28,13 @@ El hecho de que $\left\lbrace u,v \right\rbrace\in E$ implique $\left\lbrace \va
      \foreach \k in {1,...,4} {
        \node[num] (n\k) at (2.6,{-2.5+(2.5-\k)*0.75}) {$w_{\k}$};
      }
-     % Flechas: las que llegan al mismo vértice tienen el mismo color y trazo.
-     % Primero se trazan los segmentos y luego, encima, las puntas.
+     % Flechas: primero se trazan los segmentos y luego, encima, las puntas.
      \foreach \i/\k in {1/1, 2/2, 3/3, 4/2, 5/1} {
-       \draw[tramo, img\k, shorten <=1pt, shorten >=1pt] (v\i.east) -- (n\k.west);
+       \draw[tramo, asig, shorten <=1pt, shorten >=1pt] (v\i.east) -- (n\k.west);
      }
      \foreach \i/\k in {1/1, 2/2, 3/3, 4/2, 5/1} {
        \path (v\i.east) -- (n\k.west) coordinate[pos=0.62] (m);
-       \draw[flecha, img\k, shorten <=1pt] (v\i.east) -- (m);
+       \draw[flecha, asig, shorten <=1pt] (v\i.east) -- (m);
      }
    \end{tikzpicture}
    \end{center}

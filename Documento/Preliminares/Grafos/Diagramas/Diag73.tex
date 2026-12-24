@@ -7,10 +7,8 @@
   funcion/.style={line width=1.4pt, postaction={decorate}, decoration={markings,
     mark=at position #1 with {\arrow{Stealth[length=3mm]}}}},
   funcion/.default=0.5,
-  % Estilo de las flechas según su imagen (color y trazo distintos para impresión en blanco y negro)
-  img1/.style={color=blue!70!black, solid},
-  img2/.style={color=red!75!black, dash dot},
-  img3/.style={color=green!50!black, dash pattern=on 6pt off 2pt}
+  % Todas las flechas de la función van en el mismo azul continuo
+  asig/.style={color=blue!70!black, solid}
 ]
   % ---------------- Grafo G ----------------
   \node[vnode] (n1) at (0, 4) {$v_1$};
@@ -40,10 +38,10 @@
   % ---------------- Función \varphi_1 ----------------
   % Se dibuja en el fondo para que los vértices y aristas queden por encima
   \begin{pgfonlayer}{background}
-    \draw[funcion, img1, shorten <=2pt, shorten >=2pt] (n1) to[out=40, in=140] (m1);
-    \draw[funcion=0.45, img2, shorten <=2pt, shorten >=2pt] (n2) to[out=-20, in=160] (m2);
-    \draw[funcion=0.3, img3, shorten <=2pt, shorten >=2pt] (n3) to[out=10, in=175] (m3);
-    \draw[funcion, img2, shorten <=2pt, shorten >=2pt] (n4) to[out=-45, in=-135, looseness=1.2] (m2);
-    \draw[funcion=0.6, img1, shorten <=2pt, shorten >=2pt] (n5) to[out=50, in=190] (m1);
+    \draw[funcion, asig, shorten <=2pt, shorten >=2pt] (n1) to[out=40, in=140] (m1);
+    \draw[funcion=0.45, asig, shorten <=2pt, shorten >=2pt] (n2) to[out=-20, in=160] (m2);
+    \draw[funcion=0.3, asig, shorten <=2pt, shorten >=2pt] (n3) to[out=10, in=175] (m3);
+    \draw[funcion, asig, shorten <=2pt, shorten >=2pt] (n4) to[out=-45, in=-135, looseness=1.2] (m2);
+    \draw[funcion=0.6, asig, shorten <=2pt, shorten >=2pt] (n5) to[out=50, in=190] (m1);
   \end{pgfonlayer}
 \end{tikzpicture}
