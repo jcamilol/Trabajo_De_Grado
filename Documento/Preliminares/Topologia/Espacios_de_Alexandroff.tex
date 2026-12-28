@@ -47,7 +47,7 @@ Contar con una subbase de un espacio topológico nos permite ``ahorrar trabajo''
    $(\Rightarrow)$ Se sigue del hecho de que los elementos de $\mathcal{S}$ son abiertos de $X$.\\
    $(\Leftarrow)$ Supongamos que la intersección arbitraria de elementos de $\mathcal{S}$ es un abierto de $X$. Sea $\left\{ U_i\right\}_{i\in I}$ una colección de abiertos de $X$ y llamemos $U:=\bigcap_{i\in I}U_i$. Usamos la \Cref{Prop:Caracterizacion_abiertos} para ver que $U \subseteqab X$. Sea $x\in U$. Para cada $i\in I$ tenemos que $x\in U_i$ y $U_i=\bigcup_{B\in A_i}B$ para algún $A_i\subseteq \mathcal{B}_{\mathcal{S}}$. De este modo $x\in B_i$ para algún $B_i\in A_i$. Como en particular, $B_i\in \mathcal{B}_\mathcal{S}$ entonces existen $n_i\in \mathbb{Z}^+$ y $S_{i_j}\in \mathcal{S}$ para todo $j\in\left\lbrace 1,\dots ,n_i\right\rbrace$ tales que $B_i=\bigcap_{j=1}^{n_i}S_{i_j}$. Llamemos $V:=\bigcap_{i\in I}B_i=\bigcap_{i\in I}\left( \bigcap_{j=1}^{n_i}S_{i_j}\right)$. Como $V$ es una intersección de elementos de $\mathcal{S}$, se tiene que $V\subseteqab X$, por hipótesis. Como $x\in B_i$ para todo $i\in I$, entonces $x\in V$. Además, para todo $i\in I$, como $B_i\in A_i$, entonces $B_i\subseteq \bigcup_{B\in A_i}B=U_i$, luego $V=\bigcap_{i\in I}B_i\subseteq \bigcap_{i\in I}U_i=U$. Con esto, $U\subseteqab X$ y por tanto, $X$ es un espacio de Alexandroff.
 \end{proof}
-Como una base de un espacio tolpológico es en particular una subbase, la \Cref{Prop:Alexandroff_con_subbase} también puede aplicarse cuando conocemos una base del espacio en cuestión.\\\\
+Como una base de un espacio topológico es en particular una subbase, la \Cref{Prop:Alexandroff_con_subbase} también puede aplicarse cuando conocemos una base del espacio en cuestión.\\\\
 En un espacio de Alexandroff sí se tiene que la clausura ``respeta'' las uniones arbitrarias de subconjuntos, como lo muestra la siguiente proposición.
 \begin{Prop}\label{Prop:Alexandroff_clausura}
    Sean $X$ un espacio de Alexandroff y $\left\{ A_i\right\}_{i\in I}$ una colección cualquiera de subconjuntos de $X$. Entonces $\overline{\bigcup_{i\in I}A_i}=\bigcup_{i\in I}\overline{A_i}$. 
@@ -55,20 +55,90 @@ En un espacio de Alexandroff sí se tiene que la clausura ``respeta'' las unione
 \begin{proof}
    Por la \Cref{Prop:Clausura_uniones_finitas} se tiene $\bigcup_{i\in I}\overline{A_i}\subseteq \overline{\bigcup_{i\in I}A_i}$. Ahora, como $\overline{A_i}$ es cerrado para todo $i\in I$, y como $X$ es de Alexandroff, por la \Cref{Prop:Uniones_cerrados_Alexandroff} se tiene que $\bigcup_{i\in I}\overline{A_i}$ es cerrado. Además, para todo $i\in I$ se tiene $A_i\subseteq \overline{A_i}$, con lo cual $\bigcup_{i\in I}A_i\subseteq \bigcup_{i\in I}\overline{A_i}$. Por la definición de clausura de un conjunto se sigue que $\overline{\bigcup_{i\in I}A_i}\subseteq \bigcup_{i\in I}\overline{A_i}$, lo cual completa la prueba.
 \end{proof}
+\begin{Def}
+   Sean $X$ un espacio de Alexandroff y $x\in X$.
+   \begin{enumerate}
+      \item Decimos que $U_x$ es \textbf{minimal en $\bm{\mathcal{B}_{\min}}$} si, para cualquier $y\in X$, $U_y\subseteq U_x$ implica $U_y=U_x$.
+      \item Decimos que $U_x$ es \textbf{maximal en $\bm{\mathcal{B}_{\min}}$} si, para cualquier $y\in X$, $U_x\subseteq U_y$ implica $U_x=U_y$.
+   \end{enumerate}
+\end{Def}
+\begin{Ejm}
+   Consideremos la topología de Alexandroff $\tau=\left\lbrace \emptyset,\{0\},\{0,1\}\right\rbrace$ sobre el conjunto $X=\{0,1\}$. Tenemos que $U_0=\{0\}$, $U_1=\{0,1\}$ y $\mathcal{B}_{\min}=\left\lbrace U_0,U_1\right\rbrace=\left\lbrace \{0\},\{0,1\}\right\rbrace$. Como $U_0\subsetneq U_1$, se tiene que:
+   \begin{enumerate}
+      \item $U_0$ es minimal, pero no maximal, en $\mathcal{B}_{\min}$.
+      \item $U_1$ es maximal, pero no minimal, en $\mathcal{B}_{\min}$.
+   \end{enumerate}
+\end{Ejm}
+\begin{center}
+\begin{tikzpicture}[
+      conjunto/.style={draw=black, thick, dashed},
+      punto/.style={circle, fill=black, inner sep=1.5pt}
+   ]
+   \definecolor{Oliva}{HTML}{606C38}
+   \definecolor{Rosa}{RGB}{205,100,145}
+   % U_1
+   \filldraw[conjunto, fill=Oliva!25] plot[smooth cycle, tension=0.7] coordinates
+      {(-2.6,0.2) (-2,1.45) (0,1.7) (1.7,1.35) (2.3,0) (1.6,-1.3) (-0.4,-1.65) (-2,-1.05)};
+   % U_0
+   \filldraw[conjunto, fill=Rosa!30] plot[smooth cycle, tension=0.7] coordinates
+      {(-2.05,0.35) (-1.5,1.05) (-0.3,0.95) (0.05,0.35) (-0.7,-0.2) (-1.7,-0.25)};
+   \node[punto, label=right:{$0$}] at (-1.25,0.45) {};
+   \node[punto, label=right:{$1$}] at (0.55,-0.8) {};
+   \node (U0) at (0.95,0.25) {$U_0$};
+   \draw[thick] (U0) -- (0.05,0.38);
+   \node (U1) at (3,1.55) {$U_1$};
+   \draw[thick] (U1) -- (1.85,1.2);
+\end{tikzpicture}
+\end{center}
 Las vecindades y bases mínimas de un espacio de Alexandroff nos dan una condición suficiente para que el espacio sea disconexo, como lo muestra la siguiente proposición.
 \begin{Prop}\label{Prop:Conexo_Alexandroff}
-   Sea $X$ un espacio de Alexandroff. Si existe $x\in X$ tal que:
-   \begin{itemize}
-      \item $U_x$ es minimal en $\mathcal{B}_{\min}$, es decir, para todo $y\in X$, si $U_y\subseteq U_x$ entonces $U_x=U_y$, y,
-      \item $U_x$ es maximal en $\mathcal{B}_{\min}$, es decir, para todo $y\in X$, si $U_x\subseteq U_y$ entonces $U_x=U_y$,
-   \end{itemize}
-   entonces $U_x$ es un clopen de $X$. Por lo tanto, si $U_x\ne X$, entonces $X$ es disconexo.
+   Sea $X$ un espacio de Alexandroff. Si existe $x\in X$, tal que $U_x$ es tanto minimal como maximal en $\mathcal{B}_{\min}$, entonces $U_x$ es un clopen de $X$. Por lo tanto, si $U_x\ne X$, entonces $X$ es disconexo. 
 \end{Prop}
 \begin{proof}
-   Supongamos que $x\in X$ es tal que $U_x$ es tanto maximal como minimal en $\mathcal{B}_{\min}$. Ya sabemos que $U_x$ es abierto. Para ver que $U_x$ es cerrado, por la \Cref{Prop:Carac_abierto_cerrado} basta ver que $\overline{U_x}\subseteq U_x$. Sea $y\in\overline{U_x}$. Como, por la \Cref{Prop:Alexandroff_clausura}, tenemos $\overline{U_x}=\overline{\bigcup_{z\in U_x}\{z\}}=\bigcup_{z\in U_x}\overline{\{z\}}$, entonces $y\in\overline{\{z\}}$ para algún $z\in U_x$. Como $y\in U_y\subseteqab X$ entonces $U_y\cap\{z\}\ne\emptyset$, es decir, $z\in U_y$, luego $U_z\subseteq U_y$. Como $z\in U_x\subseteqab X$, se tiene $U_z\subseteq U_x$. Por la maximalidad de $U_x$ en $\mathcal{B}_{\min}$, se tiene $U_z=U_x$. Así, $U_x\subseteq U_y$. Por la minimalidad de $U_x$ en $\mathcal{B}_{\min}$, se tiene $U_x=U_y$. Como $y\in U_y$, entonces $y\in U_x$ y obtenemos $\overline{U_x}\subseteq U_x$. Por lo tanto, $U_x$ es un clopen de $X$. Como $x\in U_x$, entonces $U_x\ne\emptyset$. Así, si $U_x\ne X$, por la \Cref{Prop:Caracterizacion_conexo}, se sigue que $X$ es disconexo.
+   Supongamos que $x\in X$ es tal que $U_x$ es tanto minimal como maximal en $\mathcal{B}_{\min}$. Ya sabemos que $U_x$ es abierto. Para ver que $U_x$ es cerrado, por la \Cref{Prop:Carac_abierto_cerrado} basta ver que $\overline{U_x}\subseteq U_x$. Sea $y\in\overline{U_x}$. Como, por la \Cref{Prop:Alexandroff_clausura}, tenemos $\overline{U_x}=\overline{\bigcup_{z\in U_x}\{z\}}=\bigcup_{z\in U_x}\overline{\{z\}}$, entonces $y\in\overline{\{z\}}$ para algún $z\in U_x$. Como $y\in U_y\subseteqab X$ entonces $U_y\cap\{z\}\ne\emptyset$, es decir, $z\in U_y$, luego $U_z\subseteq U_y$. Como $z\in U_x\subseteqab X$, se tiene $U_z\subseteq U_x$. Por la maximalidad de $U_x$ en $\mathcal{B}_{\min}$, se tiene $U_z=U_x$. Así, $U_x\subseteq U_y$. Por la minimalidad de $U_x$ en $\mathcal{B}_{\min}$, se tiene $U_x=U_y$. Como $y\in U_y$, entonces $y\in U_x$ y obtenemos $\overline{U_x}\subseteq U_x$. Por lo tanto, $U_x$ es un clopen de $X$. Como $x\in U_x$, entonces $U_x\ne\emptyset$. Así, si $U_x\ne X$, por la \Cref{Prop:Caracterizacion_conexo}, se sigue que $X$ es disconexo.
 \end{proof}
-{\color[HTML]{188539}
-En \cite{jafarian2013}, el enunciado de la proposición (Proposición 6.4) no precisa la condición $U_x\ne X$ para concluir que $X$ es disconexo. Sin embargo esto es necesario. Por ejemplo, tomando $X=\{x\}$ con la topología trivial, tenemos $\mathcal{B}_{\min}=\left\lbrace U_x\right\rbrace=\left\lbrace\{x\}\right\rbrace$, de modo que $U_x$ es minimal y maximal en $\mathcal{B}_{\min}$. Sin embargo, $X$ es conexo por ser trivial.}\\\\
+\begin{Ejm}
+   Consideremos el conjunto $X=\{0,1,2\}$ junto con la topología $\tau=\left\lbrace \emptyset,\{0\},\{1\},\{0,1\},\{1,2\},X\right\rbrace$. Tenemos $U_0=\{0\}$, $U_1=\{1\}$, $U_2=\{1,2\}$ y $\mathcal{B}_{\min}=\left\lbrace U_0,U_1,U_2\right\rbrace=\left\lbrace \{0\},\{1\},\{1,2\}\right\rbrace$.
+   \begin{figure}[H]
+   \centering
+   \begin{tikzpicture}[
+         conjunto/.style={draw=black, thick, dashed},
+         punto/.style={circle, fill=black, inner sep=1.5pt}
+      ]
+      \definecolor{Oliva}{HTML}{606C38}
+      \definecolor{Rosa}{RGB}{205,100,145}
+      \definecolor{Amarillo}{RGB}{240,205,70}
+      % U_2
+      \filldraw[conjunto, fill=Oliva!25] plot[smooth cycle, tension=0.7] coordinates
+         {(-0.2,0.3) (0.4,1.15) (1.8,1.05) (3,0.1) (2.5,-1.35) (1.1,-1.55) (0.4,-0.7)};
+      % U_1
+      \filldraw[conjunto, fill=Amarillo!35] plot[smooth cycle, tension=0.7] coordinates
+         {(0.15,0.35) (0.6,0.85) (1.45,0.7) (1.55,0.15) (0.85,-0.15) (0.3,-0.05)};
+      % U_0
+      \filldraw[conjunto, fill=Rosa!30] plot[smooth cycle, tension=0.7] coordinates
+         {(-3.2,0.2) (-2.7,0.8) (-1.9,0.7) (-1.7,0.1) (-2.3,-0.4) (-3,-0.3)};
+      \node[punto, label=right:{$0$}] at (-2.6,0.2) {};
+      \node[punto, label=right:{$1$}] at (0.6,0.35) {};
+      \node[punto, label=right:{$2$}] at (1.4,-0.9) {};
+      % Etiquetas: cada segmento parte de un punto del borde
+      \node (U0) at (-1.1,1.3) {$U_0$};
+      \draw[thick] (-1.9,0.7) -- (U0);
+      \node (U1) at (2.3,1.55) {$U_1$};
+      \draw[thick] (1.45,0.7) -- (U1);
+      \node (U2) at (3.8,0.5) {$U_2$};
+      \draw[thick] (3,0.1) -- (U2);
+   \end{tikzpicture}
+   \caption{Diagrama de vecindades mínimas de $X$}
+   \label{fig:vecindades_minimas}
+   \end{figure}
+   Notemos que $U_0$ es tanto minimal como maximal en $\mathcal{B}_{\min}$, y que $\left\lbrace U_0,U_2\right\rbrace$ es una separación de $X$, de modo que $X$ es disconexo.
+
+   Con espacios ``pequeños'' es fácil ver gráficamente si una vecindad mínima es (o no) minimal o maximal en $\mathcal{B}_{\min}$. Por ejemplo, vemos que $U_1$ está ``propiamente dentro'' de $U_2$, de modo que $U_1$ no es maximal en $\mathcal{B}_{\min}$, ni $U_2$ es minimal en $\mathcal{B}_{\min}$. Como $U_0$ no está propiamente dentro de ninguna vecindad mínima, ni tiene propiamente dentro ninguna vecindad mínima, vemos que es maximal y minimal en $\mathcal{B}_{\min}$.
+\end{Ejm}
+En \cite{jafarian2013}, el enunciado de la \Cref{Prop:Conexo_Alexandroff} (allí notada como Proposición 6.4) no precisa la condición $U_x\ne X$ para concluir que $X$ es disconexo. Sin embargo, esto es necesario, como se muestra en el siguiente ejemplo. 
+\begin{Ejm}
+   Tomemos $X=\{0\}$ con la topología de Alexandroff $\tau=\left\lbrace \emptyset,\{0\}\right\rbrace$. Entonces $\mathcal{B}_{\min}=\left\lbrace U_0\right\rbrace=\left\lbrace \{0\}\right\rbrace$, de modo que $U_0$ es tanto minimal como maximal en $\mathcal{B}_{\min}$. Sin embargo, $X$ es conexo por ser un espacio trivial. Notemos que $U_0=\{0\}=X$.
+\end{Ejm}
 La siguiente proposición nos presenta algunas características de las propiedades de separación en los espacios de Alexandroff.
 \begin{Prop}\label{Prop:Separacion_Alexandroff}
    Sea $X$ un espacio de Alexandroff.
